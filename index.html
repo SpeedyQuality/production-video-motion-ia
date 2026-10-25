@@ -110,6 +110,38 @@ nav .espace{flex:1}
 .fiche .titre{grid-column:1/-1;font-size:22px;font-weight:800;font-stretch:84%}
 .fleche-couches{display:flex;justify-content:center;color:var(--pale);font-size:13px;gap:8px;align-items:center}
 
+/* items → presets */
+.chaine{margin-top:34px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.maillon{border-radius:var(--r);padding:18px;background:var(--surface);border:1px solid var(--ligne);border-top:3px solid var(--c)}
+.maillon b{display:block;font-size:34px;font-weight:800;font-stretch:80%;line-height:1}
+.maillon strong{display:block;font-size:19px;font-stretch:86%;margin-top:6px}
+.maillon span{display:block;font-size:14px;color:var(--doux);margin-top:4px}
+.chaine .fl{align-self:center;color:var(--pale);font-size:22px}
+.graphe{position:relative;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 180px;background:rgba(4,33,63,.55);border:1px solid var(--ligne);border-radius:var(--r);padding:22px}
+.graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.graphe h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pale);margin:10px 0 6px}
+.graphe h4:first-child{margin-top:0}
+.col{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+.puce-g{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--ligne);background:rgba(10,60,110,.5);color:var(--texte);border-radius:10px;padding:7px 11px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left;transition:all .15s}
+.puce-g i{font-style:normal;font-size:12px;color:var(--pale);font-weight:700;white-space:nowrap}
+.puce-g:hover{border-color:rgba(143,220,255,.5)}
+.puce-g.on{background:rgba(92,200,255,.22);border-color:var(--ia);box-shadow:0 0 18px rgba(92,200,255,.25)}
+.puce-g.lie{background:rgba(143,220,255,.14);border-color:rgba(143,220,255,.6)}
+.puce-g.eteint{opacity:.38}
+.graphe-info{margin-top:12px;border-radius:var(--r);padding:16px 20px;background:rgba(4,33,63,.75);border:1px solid var(--ligne);min-height:72px}
+.graphe-info b{font-size:20px;font-stretch:86%}
+.graphe-info p{color:var(--doux);margin-top:4px}
+.lien-g{fill:none;stroke:rgba(143,220,255,.13);stroke-width:1.3;transition:stroke .2s,stroke-width .2s}
+.lien-g.on{stroke:#5cc8ff;stroke-width:2.2}
+/* logigramme */
+.logi-legende{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-size:14px;color:var(--doux);align-items:center}
+.logi-legende svg{vertical-align:middle;margin-right:6px}
+.logi{margin-top:18px;overflow-x:auto;border-radius:var(--r);border:1px solid var(--ligne);background:#03182f}
+.logi svg{display:block;width:100%;min-width:900px;height:auto;font-family:'Archivo',system-ui,sans-serif}
+.logi .nd:hover .forme{filter:brightness(1.35)}
+.logi .ar{fill:none;stroke:rgba(238,244,251,.5);stroke-width:1.7;transition:stroke .15s,stroke-width .15s}
+.logi .ar.d{stroke:#8fdcff;stroke-dasharray:6 5;stroke-opacity:.75}
+.logi .ar.on{stroke:#ffc35c;stroke-width:2.6;stroke-opacity:1}
 /* presets */
 .filtres{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 .filtre{border:1px solid var(--ligne);background:transparent;color:var(--doux);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
@@ -200,6 +232,8 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
 :focus-visible{outline:2px solid var(--clair);outline-offset:3px}
 
 @media (max-width:980px){
+  .chaine{grid-template-columns:1fr 1fr}.chaine .fl{display:none}
+  .graphe{gap:0 90px}
   .hero .grille,.scenario,.detail{grid-template-columns:1fr}
   .chiffres{grid-template-columns:repeat(3,1fr)}
   .flux{grid-template-columns:repeat(3,1fr)}.flux::before{display:none}
@@ -207,6 +241,7 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
   .couche{grid-template-columns:1fr}
   .fiche,.contraintes{grid-template-columns:1fr}
 }
+@media (max-width:760px){.graphe{grid-template-columns:1fr;gap:14px}}
 @media (max-width:560px){
   .wrap{padding:0 16px}
   .flux{grid-template-columns:repeat(2,1fr)}
@@ -226,6 +261,8 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
     <span class="marque"><svg width="22" height="26" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1L3 17h8l-2 12 13-17h-8z" fill="#8fdcff"/></svg>Production vidéo · IA</span>
     <span class="espace"></span>
     <a class="lien" href="#flux">Le flux</a>
+    <a class="lien" href="#logigramme">Logigramme</a>
+    <a class="lien" href="#items">Items</a>
     <a class="lien" href="#couches">Les couches</a>
     <a class="lien" href="#presets">Presets</a>
     <a class="lien" href="#scenario">Un scénario</a>
@@ -239,7 +276,7 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
     <div>
       <p class="surtitre">Protection foudre · LinkedIn · 100 % local</p>
       <h1>Des vidéos motion design, <em>pilotées par l'IA.</em></h1>
-      <p class="chapo">Une phrase de brief. Un agent IA écrit un scénario de 2 Ko à partir de briques prêtes à l'emploi. Ma machine fabrique, contrôle et numérote la vidéo.</p>
+      <p class="chapo">Des items modélisés une fois (bâtiments, paratonnerres en 3D, calculs normatifs), assemblés en presets. Un agent IA compose un scénario de 2 Ko. Ma machine fabrique, contrôle et numérote la vidéo.</p>
       <div class="pastilles">
         <span class="pastille"><i></i>Format vertical 1080 × 1920</span>
         <span class="pastille"><i></i>3D, schémas, typographie</span>
@@ -255,9 +292,9 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
   <div class="wrap">
     <div class="chiffres">
       <div class="chiffre"><b>31</b><span>vidéos produites</span></div>
-      <div class="chiffre"><b>18</b><span>scènes paramétrables</span></div>
-      <div class="chiffre"><b>13</b><span>fiches de style</span></div>
-      <div class="chiffre"><b>7</b><span>ambiances musicales</span></div>
+      <div class="chiffre"><b>22</b><span>items réutilisables</span></div>
+      <div class="chiffre"><b>19</b><span>presets</span></div>
+      <div class="chiffre"><b>11</b><span>paratonnerres en 3D</span></div>
       <div class="chiffre"><b>2–4 min</b><span>de rendu par vidéo</span></div>
       <div class="chiffre"><b>0 €</b><span>de licence</span></div>
     </div>
@@ -275,14 +312,46 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
     <div class="detail" id="flux-detail" role="tabpanel" aria-live="polite"></div>
     <div class="branche">
       <div class="ico" aria-hidden="true">+</div>
-      <p><strong>Aucun preset ne convient ? L'agent écrit une nouvelle brique.</strong> Une scène neuve, paramétrable, qui rejoint le catalogue. Exemple : l'oscilloscope de la vidéo « Surtension », réutilisable ensuite avec un simple scénario.</p>
+      <p><strong>Aucun preset ne convient ? L'agent écrit un nouvel item ou un nouveau preset.</strong> Je le relis, il rejoint le catalogue. Exemple : l'oscilloscope de la vidéo « Surtension », réutilisable ensuite avec un simple scénario.</p>
     </div>
+  </div>
+</section>
+
+<section id="logigramme" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">02 · Logigramme</p>
+    <h2>Qui intervient, <em>à quel moment.</em></h2>
+    <p class="chapo">Consignes, items, presets, décisions, relectures et boucles de correction, en quatre couloirs. Survolez une étape pour suivre ses liens.</p>
+    <div class="logi-legende">
+      <span><svg width="34" height="18" aria-hidden="true"><rect x="1" y="1" width="32" height="16" rx="8" fill="none" stroke="#ffc35c" stroke-width="1.6"/></svg>Début, fin</span>
+      <span><svg width="34" height="18" aria-hidden="true"><rect x="1" y="1" width="32" height="16" rx="3" fill="none" stroke="#5cc8ff" stroke-width="1.6"/></svg>Action</span>
+      <span><svg width="26" height="20" aria-hidden="true"><path d="M13 1L25 10L13 19L1 10Z" fill="none" stroke="#b9c7ff" stroke-width="1.6"/></svg>Décision, relecture</span>
+      <span><svg width="34" height="20" aria-hidden="true"><path d="M1 1H33V15Q25 11 17 15T1 15Z" fill="none" stroke="#8fdcff" stroke-width="1.6"/></svg>Consignes, données</span>
+      <span><svg width="34" height="10" aria-hidden="true"><path d="M1 5H33" stroke="#8fdcff" stroke-width="1.6" stroke-dasharray="5 4"/></svg>Lecture ou écriture</span>
+    </div>
+    <div class="logi"><svg id="logi" role="img" aria-label="Logigramme du fonctionnement, de la demande à la publication"></svg></div>
+  </div>
+</section>
+
+<section id="items" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">03 · Items</p>
+    <h2>Modélisé une fois, <em>réutilisé partout.</em></h2>
+    <p class="chapo">Les items sont les pièces de base. Les presets les assemblent. Chaque vidéo garde la même trame et la même énergie, pour un coût minime. Survolez un item ou un preset.</p>
+    <div class="chaine">
+      <div class="maillon" style="--c:var(--ia)"><b>22</b><strong>Items</strong><span>Bâtiments, paratonnerres 3D, calculs normatifs, rendus, sons</span></div><span class="fl">→</span>
+      <div class="maillon" style="--c:var(--clair)"><b>19</b><strong>Presets</strong><span>Scènes paramétrables, styles de texte, calques</span></div><span class="fl">→</span>
+      <div class="maillon" style="--c:var(--moi)"><b>2 Ko</b><strong>Scénario</strong><span>Composé par l'agent IA, relu par moi</span></div><span class="fl">→</span>
+      <div class="maillon" style="--c:var(--machine)"><b>1</b><strong>Vidéo</strong><span>Rendue et contrôlée par la machine</span></div>
+    </div>
+    <div class="graphe" id="graphe"><svg id="liens" aria-hidden="true"></svg><div class="col" id="col-items"></div><div class="col" id="col-presets"></div></div>
+    <div class="graphe-info" id="graphe-info" aria-live="polite"></div>
   </div>
 </section>
 
 <section id="couches" class="apparait">
   <div class="wrap">
-    <p class="surtitre">02 · Les couches</p>
+    <p class="surtitre">04 · Les couches</p>
     <h2>Ce qui est appelé, <em>quand et pourquoi.</em></h2>
     <p class="chapo">Des règles, des briques, un moteur, des sorties. Chaque fichier a un rôle et un format.</p>
     <div class="couches" id="couches-liste"></div>
@@ -292,7 +361,7 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
 
 <section id="presets" class="apparait">
   <div class="wrap">
-    <p class="surtitre">03 · Presets</p>
+    <p class="surtitre">05 · Presets</p>
     <h2>Des briques <em>prêtes à combiner.</em></h2>
     <p class="chapo">Chaque scène accepte des étapes, des durées et des textes. Images rendues directement par le moteur.</p>
     <div class="filtres" role="group" aria-label="Filtrer les presets" id="filtres"></div>
@@ -302,7 +371,7 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
 
 <section id="scenario" class="apparait">
   <div class="wrap">
-    <p class="surtitre">04 · Une vidéo = un scénario</p>
+    <p class="surtitre">06 · Une vidéo = un scénario</p>
     <h2>2 Ko de texte, <em>49 secondes de vidéo.</em></h2>
     <p class="chapo">L'agent n'écrit que ce fichier. Le reste est calculé par la machine. Survolez ou cliquez une étape de la frise.</p>
     <div class="scenario">
@@ -328,7 +397,7 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
 
 <section id="extraits" class="apparait">
   <div class="wrap">
-    <p class="surtitre">05 · Extraits</p>
+    <p class="surtitre">07 · Extraits</p>
     <h2>Le résultat, <em>en vertical.</em></h2>
     <p class="chapo">Cliquez pour lancer avec le son. Carton de contact retiré.</p>
     <div class="extraits" id="extraits-liste"></div>
@@ -337,7 +406,7 @@ dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
 
 <section id="garde-fous" class="apparait">
   <div class="wrap">
-    <p class="surtitre">06 · Garde-fous</p>
+    <p class="surtitre">08 · Garde-fous</p>
     <h2>Rien ne sort <em>sans contrôle.</em></h2>
     <p class="chapo">Le moteur refuse de produire la vidéo au moindre écart.</p>
     <div class="garde" id="garde"></div>
@@ -387,7 +456,7 @@ function choisitEtape(i){const e=ETAPES[i];[...fluxBox.children].forEach((b,j)=>
     <div><h4>Durée</h4><div class="duree">${e.d}</div></div></div>`;}
 choisitEtape(0);
 
-// ---------- 02 · couches
+// ---------- 04 · couches
 const COUCHES=[
   {nom:'Règles',s:'lues à chaque demande',c:'var(--moi)',t:[
     {b:'Méthode écrite',f:'.md',n:'1',role:'Procédure de l\'agent : proposer, produire, faire évoluer le moteur.',quand:'À chaque demande, en premier.',pq:'Le même résultat quel que soit le jour ou le poste.'},
@@ -395,12 +464,16 @@ const COUCHES=[
     {b:'Faits validés',f:'.md',n:'§ 10',role:'Seuls chiffres et normes autorisés, avec leur source.',quand:'À chaque texte écrit à l\'écran.',pq:'Zéro approximation technique.'},
     {b:'Matrice de variations',f:'.md',n:'8 axes',role:'Arcs, styles, accroches, formats, musiques.',quand:'Pour composer les 3 propositions.',pq:'Des vidéos qui ne se ressemblent pas.'},
     {b:'Registre et suivi',f:'.json',n:'31',role:'Vidéos produites, statuts, dates, textes de publication.',quand:'Avant de proposer, après chaque rendu.',pq:'Ne jamais refaire la même vidéo.'}]},
-  {nom:'Briques',s:'les presets',c:'var(--ia)',t:[
-    {b:'Scènes paramétrables',f:'.html .js',n:'18',role:'Une page animée par style : étapes, durées, textes réglables.',quand:'Appelées par le scénario.',pq:'Composer au lieu de redessiner.'},
-    {b:'Calques en surimpression',f:'.js',n:'11',role:'Bandeau, frise, annotation, tableau de bord, sous-titres, pictos.',quand:'Posés par-dessus n\'importe quelle scène.',pq:'Varier sans créer de nouvelle scène.'},
-    {b:'Bâtiments 3D',f:'.js',n:'5',role:'Église, site industriel, plateforme logistique, atelier, datacenter.',quand:'Chargés par les scènes 3D.',pq:'Des cas concrets et crédibles.'},
-    {b:'Modèles produits',f:'.glb',n:'12',role:'Paratonnerres réels modélisés d\'après les plans cotés.',quand:'Plans rapprochés sur le produit.',pq:'Le vrai matériel, pas un dessin.'},
+  {nom:'Items',s:'modélisés une fois',c:'var(--ia)',t:[
+    {b:'Bâtiments 3D',f:'.js',n:'5',role:'Église, site industriel, plateforme logistique, atelier, datacenter, avec leur protection complète.',quand:'Chargés par les presets 3D.',pq:'Des cas concrets, crédibles, toujours identiques.'},
+    {b:'Paratonnerres 3D',f:'.glb',n:'11',role:'Gamme Prevectron 3 (S, TS, Connect) et PrimeR M.H, modélisés d\'après les plans cotés.',quand:'Plans rapprochés, tête choisie en paramètre.',pq:'Le vrai matériel, pas un dessin.'},
+    {b:'Calculs normatifs',f:'.js',n:'3',role:'Rayon de protection d\'un PDA, angle d\'une pointe simple, sphère fictive.',quand:'Dès qu\'une zone protégée est montrée.',pq:'Aucun chiffre écrit à la main.'},
+    {b:'Rendus',f:'WebGL',n:'4',role:'Briques d\'architecture, trait 3D, lueurs cinéma, main levée.',quand:'Dans chaque preset.',pq:'La même énergie visuelle d\'une vidéo à l\'autre.'},
     {b:'Ambiances et bruitages',f:'.wav',n:'41',role:'7 ambiances au même tempo, impacts, souffles, coches.',quand:'Mixés au rendu, calés sur les temps.',pq:'Un son qui suit l\'image.'}]},
+  {nom:'Presets',s:'assemblent les items',c:'var(--clair)',t:[
+    {b:'Scènes paramétrables',f:'.html .js',n:'18',role:'Une page animée par style : étapes, durées, textes réglables.',quand:'Appelées par le scénario.',pq:'Composer au lieu de redessiner.'},
+    {b:'Styles de texte',f:'.js',n:'4',role:'Typographie cinétique, récit mot à mot, dialogue, quiz.',quand:'Entre deux scènes ou seuls.',pq:'Varier le rythme sans changer d\'identité.'},
+    {b:'Calques en surimpression',f:'.js',n:'11',role:'Bandeau, frise, annotation, tableau de bord, sous-titres, pictos, carte.',quand:'Posés par-dessus n\'importe quelle scène.',pq:'Varier sans créer de nouvelle scène.'}]},
   {nom:'Moteur',s:'calcule et vérifie',c:'var(--machine)',t:[
     {b:'Assembleur',f:'.py',n:'1',role:'Enchaîne les scènes, pose les calques, gère la musique commune.',quand:'Aperçu, contrôle, rendu.',pq:'Un seul point d\'entrée pour toutes les vidéos.'},
     {b:'Capture navigateur',f:'Chromium',n:'30 i/s',role:'Chaque image est rendue puis capturée, sur la carte graphique.',quand:'Au rendu.',pq:'Qualité image par image, sans logiciel de montage.'},
@@ -422,7 +495,142 @@ function montreTuile(ci,ti,b){const t=COUCHES[ci].t[ti];if(tuileActive)tuileActi
   fiche.innerHTML=`<div class="titre">${t.b} <span class="fmt">${t.f}</span></div><div><h4>Rôle</h4><p>${t.role}</p></div><div><h4>Appelé</h4><p>${t.quand}</p></div><div><h4>Pourquoi</h4><p>${t.pq}</p></div>`;}
 montreTuile(0,0,lc.querySelector('.tuile'));
 
-// ---------- 03 · presets
+// ---------- 02 · logigramme (4 couloirs)
+(()=>{const NS='http://www.w3.org/2000/svg',svg=$('#logi');const W=1110,LX=[150,420,690,950],Y=r=>150+r*96,H=Y(17)+70;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const C=['#ffc35c','#5cc8ff','#b9c7ff','#8fdcff'],NOMS=['Moi','Agent IA','Machine','Bibliothèque'],SOUS=['je décide, je relis','il lit, compose, corrige','elle rend et contrôle','consignes, items, presets'];
+  const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+  const defs=mk('defs',{});const mrk=mk('marker',{id:'fl',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);
+  mk('path',{d:'M0 0L10 5L0 10z',fill:'rgba(238,244,251,.75)'},mrk);
+  LX.forEach((x,i)=>{mk('rect',{x:x-132,y:20,width:264,height:H-30,rx:16,fill:i%2?'rgba(255,255,255,.025)':'rgba(255,255,255,.045)'});
+    mk('rect',{x:x-132,y:20,width:264,height:6,rx:3,fill:C[i]});
+    const t=mk('text',{x,y:62,'text-anchor':'middle',fill:'#eef4fb','font-size':22,'font-weight':800,'font-stretch':'84%'});t.textContent=NOMS[i];
+    const s=mk('text',{x,y:86,'text-anchor':'middle',fill:'rgba(238,244,251,.6)','font-size':14});s.textContent=SOUS[i];});
+  const gA=mk('g',{}),gL=mk('g',{}),gN=mk('g',{});const N={};
+  function n(id,l,r,type,txt){const x=LX[l],y=Y(r),c=C[l];const g=mk('g',{class:'nd','data-id':id},gN);let w=226,h=56;
+    if(type==='pill'){w=210;h=50;mk('rect',{class:'forme',x:x-w/2,y:y-h/2,width:w,height:h,rx:25,fill:'rgba(70,52,10,.85)',stroke:c,'stroke-width':2},g);}
+    else if(type==='dia'){w=210;h=84;mk('path',{class:'forme',d:`M${x} ${y-h/2}L${x+w/2} ${y}L${x} ${y+h/2}L${x-w/2} ${y}Z`,fill:'rgba(6,30,60,.97)',stroke:c,'stroke-width':2},g);}
+    else if(type==='doc'){w=230;h=62;mk('path',{class:'forme',d:`M${x-w/2} ${y-h/2}H${x+w/2}V${y+h/2-8}Q${x+w/4} ${y+h/2-18} ${x} ${y+h/2-8}T${x-w/2} ${y+h/2-8}Z`,fill:'rgba(4,33,63,.97)',stroke:c,'stroke-width':1.8},g);}
+    else mk('rect',{class:'forme',x:x-w/2,y:y-h/2,width:w,height:h,rx:8,fill:'rgba(10,60,110,.97)',stroke:c,'stroke-width':1.8},g);
+    const L=txt.split('\n'),fs=type==='dia'?13.5:14.5,y0=y-(L.length-1)*fs*.6+(type==='doc'?-4:0)+fs*.35;
+    L.forEach((ln,i)=>{const t=mk('text',{x,y:y0+i*fs*1.2,'text-anchor':'middle',fill:'#eef4fb','font-size':fs,'font-weight':i===0&&type!=='doc'?700:500},g);t.textContent=ln;});
+    N[id]={x,y,w,h,type};}
+  // ancre : id.côté (t, b, l, r), décalage facultatif avec @ (ex. compose.r@-12)
+  function A(spec){const[id,rest]=spec.split('.'),[side,off]=rest.split('@'),o=+(off||0),q=N[id],hw=q.w/2,hh=q.h/2;
+    return side==='t'?[q.x+o,q.y-hh]:side==='b'?[q.x+o,q.y+hh-(q.type==='doc'?8:0)]:side==='l'?[q.x-hw,q.y+o]:[q.x+hw,q.y+o];}
+  function e(a,b,via=[],lab='',dash=false){const p=[A(a),...via,A(b)];
+    mk('path',{class:'ar'+(dash?' d':''),d:'M'+p.map(q=>q.join(' ')).join('L'),'marker-end':'url(#fl)','data-de':a.split('.')[0],'data-a':b.split('.')[0]},gA);
+    // étiquette : sur le premier segment assez long, à 30 px de son départ ; segment horizontal trop court : au-dessus du trait
+    if(lab){const lw=lab.length*7.2+14;let i=0;while(i<p.length-2&&Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1])<40)i++;
+      const[x0,y0]=p[i],[x1,y1]=p[i+1],L=Math.hypot(x1-x0,y1-y0),k=L>2*(lw/2+12)?(lw/2+12)/L:.5;let lx=x0+(x1-x0)*k,ly=y0+(y1-y0)*k;
+      if(y0===y1&&L<lw+16)ly-=16;
+      mk('rect',{x:lx-lw/2,y:ly-10,width:lw,height:20,rx:10,fill:'#05284d',stroke:dash?'#8fdcff':'#ffc35c','stroke-width':1},gL);
+      const t=mk('text',{x:lx,y:ly+4.5,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:dash?'#8fdcff':'#ffc35c'},gL);t.textContent=lab;}}
+  n('brief',0,0,'pill','Brief : une phrase');
+  n('consignes',1,1,'rect','Lire les consignes');n('docConsignes',3,1,'doc','Méthode · charte · faits validés\nmatrice · mémoire');
+  n('registre',1,2,'rect','Vérifier registre et suivi');n('docRegistre',3,2,'doc','Registre des vidéos\nsuivi de publication');
+  n('fait',1,3,'dia','Un fait\nmanque ?');n('source',0,3,'rect','Fournir la source\nvalider le fait');
+  n('presets',1,4,'dia','Items et presets\nsuffisent ?');
+  n('ecrire',1,5,'rect','Écrire un item\nou un preset');n('demo',2,5,'rect','Démonstration\n+ contrôles');
+  n('valBrique',0,6,'dia','Relecture :\nbrique validée ?');n('catalogue',3,6,'doc','Catalogue : items, presets\n(+ vitrine à jour)');
+  n('compose',1,7,'rect','Composer 3 scénarios\n≈ 2 Ko chacun');
+  n('apercu',2,8,'rect','Planche d\'aperçu\n+ contrôles automatiques');
+  n('ecart',2,9,'dia','Écart\ndétecté ?');n('corriger',1,9,'rect','Corriger la cause');
+  n('relecture',0,10,'dia','Relecture :\nje retiens ?');n('retouches',1,10,'rect','Appliquer mes retouches');
+  n('rendu',2,11,'rect','Rendu image par image\nmixage du son');
+  n('controles',2,12,'rect','Contrôles finaux\nsonie, QR, numéro');n('docReg2',3,12,'doc','Registre, numéro\nde la vidéo');
+  n('relectIA',1,13,'rect','Relecture\nd\'images-clés');
+  n('valVideo',0,14,'dia','Vidéo et faits\nvalidés ?');n('memoire',3,14,'doc','Mémoire : chaque retour\ndevient une consigne');
+  n('texte',1,15,'rect','Proposer le texte\nLinkedIn');n('planifier',0,15,'rect','Planifier\nla publication');
+  n('sync',2,16,'rect','Synchronisation GitHub\nvitrine à jour');
+  n('pub',0,17,'pill','Publication LinkedIn');
+  e('brief.b','consignes.l',[[150,Y(1)]]);e('docConsignes.l','consignes.r',[],'',true);
+  e('consignes.b','registre.t');e('docRegistre.l','registre.r',[],'',true);
+  e('registre.b','fait.t');e('fait.l','source.r',[],'oui');e('source.b','presets.l',[[150,Y(4)]]);
+  e('fait.b','presets.t',[],'non');e('presets.b','ecrire.t',[],'non');
+  e('presets.r','compose.r@-12',[[548,Y(4)],[548,Y(7)-12]],'oui');
+  e('ecrire.r','demo.l');e('demo.b','valBrique.r',[[690,Y(6)]]);
+  e('valBrique.t','ecrire.l',[[150,Y(5)]],'non');
+  e('valBrique.b','catalogue.b',[[150,Y(6)+52],[950,Y(6)+52]],'oui');
+  e('catalogue.l','compose.r@12',[[770,Y(6)],[770,Y(7)+12]],'',true);
+  e('compose.b','apercu.l',[[420,Y(8)]]);
+  e('apercu.b','ecart.t');e('ecart.l','corriger.r',[],'oui');
+  e('corriger.t','apercu.l@16',[[420,Y(9)-46],[548,Y(9)-46],[548,Y(8)+16]]);
+  e('ecart.b','relecture.t',[[690,Y(9)+54],[150,Y(9)+54]],'non');
+  e('relecture.r','retouches.l',[],'retouche');e('retouches.r','apercu.l@16',[[548,Y(10)],[548,Y(8)+16]]);
+  e('relecture.b','rendu.l',[[150,Y(11)]],'oui');
+  e('rendu.b','controles.t');e('controles.r','docReg2.l',[],'',true);
+  e('controles.b','relectIA.r',[[690,Y(13)]]);
+  e('relectIA.b','valVideo.t',[[420,Y(14)-56],[150,Y(14)-56]]);
+  e('valVideo.l','retouches.b',[[26,Y(14)],[26,Y(10)+54],[420,Y(10)+54]],'non');
+  e('valVideo.r','memoire.l',[],'retours',true);
+  e('memoire.r','docConsignes.r',[[1092,Y(14)],[1092,Y(1)]],'',true);
+  e('valVideo.b','planifier.t',[],'oui');e('texte.l','planifier.r',[],'',true);
+  e('planifier.b','sync.l',[[150,Y(16)]]);e('sync.b','pub.r',[[690,Y(17)]]);
+  gN.querySelectorAll('.nd').forEach(g=>{const id=g.dataset.id;
+    g.addEventListener('mouseenter',()=>gA.querySelectorAll('.ar').forEach(a=>a.classList.toggle('on',a.dataset.de===id||a.dataset.a===id)));
+    g.addEventListener('mouseleave',()=>gA.querySelectorAll('.ar').forEach(a=>a.classList.remove('on')));});
+})();
+
+// ---------- 03 · items → presets
+(()=>{const PR=[['typo','Texte (J, X, Y, Z)'],['calques','Calques'],['main-levee','Main levée'],['plan-technique','Plan technique'],['vue-aerienne','Vue aérienne'],
+  ['eglise-3d','Maquette église'],['industrie-3d','Maquette industrie'],['logistique-3d','Plateforme logistique'],['drone','Visite au drone'],['ralenti','Ralenti de l\'amorçage'],
+  ['ciel-orage','Ciel d\'orage'],['rafale','Rafale'],['livre-pop-up','Livre pop-up'],['schema','Schéma au trait'],['diagnostic-3d','Diagnostic 3D'],['terre-3d','Prise de terre 3D'],
+  ['connect-3d','Produit 3D'],['datacenter-3d','Datacenter 3D'],['oscilloscope','Oscilloscope']];
+  const TOUS=PR.map(p=>p[0]);
+  const IT=[['Bâtiments 3D',[
+      ['Église','Nef, clocher, flèche, village alentour ; protection complète.',['eglise-3d','ralenti','drone']],
+      ['Site industriel','Halls, cheminée, cuves ; paratonnerre sur la cheminée.',['industrie-3d','ciel-orage','rafale']],
+      ['Plateforme logistique','Grande toiture, plusieurs paratonnerres interconnectés.',['logistique-3d']],
+      ['Atelier à sheds','Toiture en dents de scie, bureaux, quai, silo.',['diagnostic-3d']],
+      ['Datacenter','Groupes froids et électrogènes, TGBT, armoires, réseaux.',['datacenter-3d']]]],
+    ['Paratonnerres 3D',[
+      ['Prevectron 3 (S, TS)','Modèles réels d\'après les plans cotés du fabricant.',['ciel-orage','rafale','connect-3d','datacenter-3d','drone']],
+      ['Prevectron 3 Connect','Module solaire, batterie, 4G.',['connect-3d','drone']],
+      ['PrimeR M.H','Tête posée sur les églises.',['drone']],
+      ['Prevectron 3 au trait','Dessin vectoriel de la plaquette.',['schema','diagnostic-3d']]]],
+    ['Calculs normatifs',[
+      ['Rayon de protection PDA','Formule NF C 17-102, calculée par le code.',['eglise-3d','industrie-3d','logistique-3d','vue-aerienne']],
+      ['Angle de la pointe simple','Cône jusqu\'à 5 m puis cylindre, NF EN 62305-3.',['eglise-3d','industrie-3d','logistique-3d']],
+      ['Sphère fictive','Rayon selon le niveau de protection.',['plan-technique']],
+      ['Données de site réel','Photos et emprises IGN, OpenStreetMap.',['vue-aerienne']]]],
+    ['Rendus',[
+      ['Briques d\'architecture','Façades, toitures, textures, volumes protégés.',['eglise-3d','industrie-3d','logistique-3d','ralenti','drone','ciel-orage','rafale']],
+      ['Trait 3D','Bâtiments en traits lumineux, faces masquées.',['connect-3d','datacenter-3d','diagnostic-3d','terre-3d','oscilloscope']],
+      ['Lueurs cinéma','Rendu HDR, lueurs, grain, vignette.',['ciel-orage','rafale','connect-3d','datacenter-3d','drone','livre-pop-up','ralenti','oscilloscope','terre-3d']],
+      ['Main levée','Trait qui vibre, hachures colorées.',['main-levee']]]],
+    ['Texte et habillage',[
+      ['Moteur typographique','Entrées, lecture mot à mot, ajustement automatique.',['typo','calques']],
+      ['Pictos et émoticônes','Pictos au trait, émoticônes 3D.',['calques','oscilloscope']],
+      ['Carte de France','Villes qui pulsent, source affichée.',['calques']]]],
+    ['Identité',[
+      ['Signature et carton','Logo dès la 1re image, carton de contact avec QR.',TOUS],
+      ['Ambiances et bruitages','7 ambiances au même tempo, sons calés sur l\'image.',TOUS]]]];
+  const ci=$('#col-items'),cp=$('#col-presets'),sv=$('#liens'),info=$('#graphe-info'),NS='http://www.w3.org/2000/svg';const items=[],presets={};
+  IT.forEach(([g,l])=>{ci.append(el('h4','',g));l.forEach(([nom,d,ps])=>{const b=el('button','puce-g',`<span>${nom}</span><i>${ps===TOUS?'tous':'× '+ps.length}</i>`);ci.append(b);items.push({b,nom,d,ps});});});
+  cp.append(el('h4','','Presets'));PR.forEach(([id,nom])=>{const b=el('button','puce-g',`<span>${nom}</span><i></i>`);cp.append(b);presets[id]={b,nom,id};});
+  PR.forEach(([id])=>{const k=items.filter(it=>it.ps.includes(id)).length;presets[id].b.querySelector('i').textContent=k+' items';});
+  let liens=[],actif=null;
+  function trace(){sv.innerHTML='';liens=[];if(innerWidth<760)return;const gb=$('#graphe').getBoundingClientRect();
+    items.forEach(it=>{if(it.ps===TOUS)return;const a=it.b.getBoundingClientRect();it.ps.forEach(id=>{const c=presets[id].b.getBoundingClientRect();
+      const x0=a.right-gb.left,y0=a.top+a.height/2-gb.top,x1=c.left-gb.left,y1=c.top+c.height/2-gb.top,m=(x0+x1)/2;
+      const pa=document.createElementNS(NS,'path');pa.setAttribute('d',`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`);pa.setAttribute('class','lien-g');sv.append(pa);liens.push({pa,it,id});});});
+    if(actif)actif();}
+  function raz(){items.forEach(i=>i.b.classList.remove('on','lie','eteint'));Object.values(presets).forEach(q=>q.b.classList.remove('on','lie','eteint'));liens.forEach(l=>l.pa.classList.remove('on'));}
+  function eteint(){items.forEach(i=>i.b.classList.add('eteint'));Object.values(presets).forEach(q=>q.b.classList.add('eteint'));}
+  function choisitItem(it){raz();eteint();it.b.classList.remove('eteint');it.b.classList.add('on');
+    it.ps.forEach(id=>{presets[id].b.classList.remove('eteint');presets[id].b.classList.add('lie');});liens.forEach(l=>{if(l.it===it)l.pa.classList.add('on');});
+    info.innerHTML=`<b>${it.nom}</b> <span class="fmt">${it.ps===TOUS?'tous les presets':'réutilisé par '+it.ps.length+' preset'+(it.ps.length>1?'s':'')}</span><p>${it.d}</p>`;actif=()=>choisitItem(it);}
+  function choisitPreset(q){raz();eteint();q.b.classList.remove('eteint');q.b.classList.add('on');
+    const us=items.filter(it=>it.ps.includes(q.id));us.forEach(it=>{it.b.classList.remove('eteint');it.b.classList.add('lie');});liens.forEach(l=>{if(l.id===q.id)l.pa.classList.add('on');});
+    info.innerHTML=`<b>${q.nom}</b> <span class="fmt">assemble ${us.length} items</span><p>${us.map(u=>u.nom).join(' · ')}</p>`;actif=()=>choisitPreset(q);}
+  items.forEach(it=>{it.b.onmouseenter=it.b.onclick=it.b.onfocus=()=>choisitItem(it);});Object.values(presets).forEach(q=>{q.b.onmouseenter=q.b.onclick=q.b.onfocus=()=>choisitPreset(q);});
+  choisitItem(items.find(i=>i.nom.startsWith('Prevectron 3 (')));
+  addEventListener('resize',trace);addEventListener('load',trace);setTimeout(trace,80);if(document.fonts)document.fonts.ready.then(trace);
+  new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)setTimeout(trace,750);}),{threshold:.05}).observe($('#items'));
+})();
+
+// ---------- 05 · presets
 const PRESETS=[
   ['oscilloscope','Oscilloscope','Schéma','H','Signal calculé : 230 V, pic de surtension, zoom × 1 000, écrêtage.',true],
   ['datacenter-3d','Datacenter 3D','3D','W','Bâtiment au trait, surtension par les câbles, parafoudres en cascade.',true],
@@ -450,7 +658,7 @@ const boite=$('#boite');
 function ouvre(src,sur,titre,txt,param){$('#boite-img').src=src;$('#boite-img').alt=titre;$('#boite-sur').textContent=sur;$('#boite-titre').textContent=titre;$('#boite-txt').textContent=txt;$('#boite-param').textContent=param||'';boite.showModal();}
 $('#boite-fermer').onclick=()=>boite.close();boite.addEventListener('click',e=>{if(e.target===boite)boite.close();});
 
-// ---------- 04 · scénario
+// ---------- 06 · scénario
 const CODE=[
   ['{',null],
   ['  <k>"titre"</k>: <s>"Surtension : c\'est quoi, au juste ?"</s>,',null],
@@ -482,7 +690,7 @@ SCENES.forEach(([g,t,k,d,txt,img])=>{const b=el('button','bloc '+k,t);b.style.fl
 OSC.forEach(([id,t,txt])=>{const b=el('button','bloc brique',t);b.dataset.id=id;const go=()=>montreVue('etape-'+id,t,txt,'osc',id);b.onmouseenter=go;b.onclick=go;b.onfocus=go;pe.append(b);});
 montreVue('etape-pic','Pic','Un pic jaillit hors de l\'écran.','osc','pic');
 
-// ---------- 05 · extraits
+// ---------- 07 · extraits
 const EXTRAITS=[['surtension','Surtension : c\'est quoi, au juste ?',['Typographie','Oscilloscope'],'Culture générale · nouvelle brique'],
   ['principe-pda','Le principe du paratonnerre à dispositif d\'amorçage',['Schéma au trait'],'Pédagogie produit'],
   ['eglise-pointe-simple','Église : une pointe simple ne protège pas tout',['Maquette 3D','Typographie'],'Zone protégée calculée par le code'],
@@ -496,7 +704,7 @@ EXTRAITS.forEach(([f,t,st,s])=>{const c=el('article','extrait',`<div class="ecra
     if(v.paused){v.muted=false;v.play();c.classList.add('joue');}else{v.pause();c.classList.remove('joue');}};
   e.onclick=bascule;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();bascule();}};v.onended=()=>c.classList.remove('joue');lx.append(c);});
 
-// ---------- 06 · garde-fous
+// ---------- 08 · garde-fous
 const I=(d)=>`<svg viewBox="0 0 48 48" fill="none" stroke="#8fdcff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const GF=[
   [I('<rect x="10" y="6" width="28" height="36" rx="4"/><rect x="15" y="14" width="18" height="16" stroke-dasharray="3 3"/>'),'Zone utile','Aucun texte hors cadre : vérifié toutes les 0,25 s.'],
