@@ -10,13 +10,13 @@ Tout repose sur des **items** modélisés une fois : bâtiments en 3D, paratonne
 
 Quand aucun preset ne convient, l'agent écrit un nouvel item ou un nouveau preset ; je le relis avant qu'il rejoigne le catalogue. L'oscilloscope de la vidéo « Surtension » est né comme ça.
 
-**Commencez par la [page interactive](https://speedyquality.github.io/production-video-motion-ia/)** : le flux, le logigramme, les items et ce qu'ils alimentent, les presets, puis un scénario réel décortiqué.
+**Commencez par la [page interactive](https://speedyquality.github.io/production-video-motion-ia/)** : le flux, les items et ce qu'ils alimentent, les presets, puis un scénario réel décortiqué.
 
-## Le logigramme
+## Le fonctionnement en deux pages
 
-Qui intervient, à quel moment : consignes, items, presets, décisions, relectures et boucles de correction.
+[**fonctionnement.pdf**](fonctionnement.pdf) : le logigramme (qui intervient, à quel moment : consignes, items, presets, décisions, relectures, boucles de correction), puis la synthèse sur une page.
 
-[![Logigramme du fonctionnement](assets/img/logigramme.jpg)](https://speedyquality.github.io/production-video-motion-ia/#logigramme)
+[![Logigramme du fonctionnement](assets/img/fonctionnement-p1.jpg)](fonctionnement.pdf)
 
 ## Des items réutilisés partout
 
