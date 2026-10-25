@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production vidéo motion pilotée par IA</title>
+<meta name="description" content="Atelier de production de vidéos motion design sur la protection foudre : un agent IA écrit le scénario, la machine fabrique et contrôle la vidéo.">
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;src:url(assets/fonts/archivo-web.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;src:url(assets/fonts/archivo-italique-web.woff2) format('woff2');font-display:swap}
+:root{
+  --nuit:#04213f;--profond:#063e7a;--surface:rgba(10,60,110,.42);--surface2:rgba(14,74,132,.55);--ligne:rgba(143,220,255,.18);
+  --texte:#eef4fb;--doux:rgba(238,244,251,.72);--pale:rgba(238,244,251,.5);
+  --bleu:#0a8fd3;--clair:#8fdcff;--rouge:#e1443f;--moi:#ffc35c;--ia:#5cc8ff;--machine:#b9c7ff;
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--texte);line-height:1.45;
+  background:radial-gradient(120% 70% at 70% 0%,#0b4f8f 0%,#063a6d 38%,#04213f 75%) fixed,var(--nuit)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(143,220,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,220,255,.05) 1px,transparent 1px);background-size:48px 48px}
+a{color:var(--clair)}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,h3{font-stretch:84%;font-weight:800;line-height:1.05;letter-spacing:-.005em}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-size:24px}
+em{font-style:normal;color:var(--clair)}
+.surtitre{font-style:italic;font-weight:800;font-stretch:82%;text-transform:uppercase;letter-spacing:.08em;color:var(--rouge);font-size:15px;margin-bottom:14px}
+.chapo{font-size:19px;color:var(--doux);max-width:640px;margin-top:14px}
+section{padding:96px 0 32px}
+
+/* navigation */
+nav{position:sticky;top:0;z-index:20;background:rgba(4,33,63,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px;overflow-x:auto;scrollbar-width:none}
+nav .marque{font-weight:800;font-stretch:84%;white-space:nowrap;display:flex;align-items:center;gap:10px}
+nav .marque svg{flex:none}
+nav a.lien{color:var(--doux);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap;padding:6px 2px;border-bottom:2px solid transparent}
+nav a.lien:hover,nav a.lien.actif{color:var(--texte);border-color:var(--bleu)}
+nav .espace{flex:1}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .grille{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,84px)}
+.hero h1 em{display:block}
+.pastilles{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pastille{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ligne);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--doux)}
+.pastille i{width:8px;height:8px;border-radius:50%;background:var(--clair);display:inline-block}
+.telephones{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.tel{position:relative;width:31%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:2px solid rgba(143,220,255,.28);
+  box-shadow:0 30px 60px rgba(0,8,24,.55),0 0 0 6px rgba(4,33,63,.7);background:#000}
+.tel:nth-child(2){width:36%;transform:translateY(-18px)}
+.tel video{width:100%;height:100%;object-fit:cover}
+.chiffres{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:56px}
+.chiffre{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--r);padding:18px 16px}
+.chiffre b{display:block;font-size:40px;font-weight:800;font-stretch:80%;line-height:1;color:var(--texte)}
+.chiffre span{font-size:14px;color:var(--doux)}
+
+/* rôles */
+.roles{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--doux)}
+.role{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.role::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+.role.moi{--c:var(--moi)}.role.ia{--c:var(--ia)}.role.machine{--c:var(--machine)}
+
+/* flux */
+.flux{margin-top:36px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative}
+.flux::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:2px;
+  background:linear-gradient(90deg,var(--moi),var(--ia) 30%,var(--ia) 50%,var(--machine) 70%,var(--moi));opacity:.55}
+.etape{position:relative;background:var(--surface);border:1px solid var(--ligne);border-radius:var(--r);padding:16px 14px 18px;cursor:pointer;text-align:left;color:inherit;font:inherit;
+  transition:transform .2s,border-color .2s,background .2s}
+.etape:hover{transform:translateY(-3px);border-color:rgba(143,220,255,.45)}
+.etape[aria-selected="true"]{background:var(--surface2);border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 18px 40px rgba(0,8,24,.4)}
+.etape .num{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;font-stretch:80%;margin-bottom:12px;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),rgba(4,33,63,.9) 70%);border:2px solid var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.etape b{display:block;font-size:20px;font-stretch:86%}
+.etape small{display:block;font-size:13px;color:var(--c);font-weight:700;margin-top:4px;letter-spacing:.03em}
+.detail{margin-top:18px;background:linear-gradient(160deg,rgba(18,72,128,.75),rgba(6,40,78,.85));border:1px solid var(--ligne);border-radius:var(--r);padding:26px 28px;
+  display:grid;grid-template-columns:1.3fr 1fr;gap:28px;min-height:210px}
+.detail h3{font-size:30px;margin-bottom:10px}
+.detail ul{list-style:none;display:grid;gap:8px}
+.detail li{padding-left:22px;position:relative;color:var(--doux)}
+.detail li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--clair)}
+.es{display:grid;gap:14px;align-content:start}
+.es h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pale);margin-bottom:6px}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.fmt{font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:5px 10px;border-radius:8px;background:rgba(4,33,63,.7);border:1px solid var(--ligne);color:var(--clair);white-space:nowrap}
+.duree{font-size:28px;font-weight:800;font-stretch:80%}
+.branche{margin-top:14px;display:flex;gap:16px;align-items:center;border:1px dashed rgba(92,200,255,.5);border-radius:var(--r);padding:16px 20px;background:rgba(92,200,255,.06)}
+.branche .ico{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(92,200,255,.15);color:var(--ia);font-size:26px;font-weight:800}
+.branche p{color:var(--doux)}
+.branche strong{color:var(--texte)}
+
+/* couches */
+.couches{margin-top:36px;display:grid;gap:14px}
+.couche{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:stretch}
+.couche .nom{border-radius:var(--r);padding:16px;display:flex;flex-direction:column;justify-content:center;background:var(--surface);border-left:4px solid var(--c)}
+.couche .nom b{font-size:22px;font-stretch:84%}
+.couche .nom span{font-size:13px;color:var(--doux)}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.tuile{background:rgba(10,60,110,.3);border:1px solid var(--ligne);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:all .18s}
+.tuile:hover,.tuile[aria-pressed="true"]{background:var(--surface2);border-color:rgba(143,220,255,.5)}
+.tuile b{display:block;font-size:16px;font-stretch:88%;line-height:1.15}
+.tuile .bas{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.tuile .n{font-weight:800;font-size:18px;font-stretch:80%;color:var(--clair)}
+.fiche{margin-top:6px;border-radius:var(--r);padding:20px 24px;background:rgba(4,33,63,.75);border:1px solid var(--ligne);display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fiche h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pale);margin-bottom:4px}
+.fiche p{color:var(--texte)}
+.fiche .titre{grid-column:1/-1;font-size:22px;font-weight:800;font-stretch:84%}
+.fleche-couches{display:flex;justify-content:center;color:var(--pale);font-size:13px;gap:8px;align-items:center}
+
+/* presets */
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.filtre{border:1px solid var(--ligne);background:transparent;color:var(--doux);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.filtre[aria-pressed="true"]{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.galerie{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.carte{background:var(--surface);border:1px solid var(--ligne);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:transform .2s,border-color .2s}
+.carte:hover{transform:translateY(-4px);border-color:rgba(143,220,255,.5)}
+.carte img{aspect-ratio:9/16;object-fit:cover;width:100%;object-position:top}
+.carte .leg{padding:10px 12px 12px}
+.carte .leg b{display:block;font-size:16px;font-stretch:86%;line-height:1.15}
+.carte .leg span{font-size:12px;color:var(--pale);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.carte.nouveau .leg span{color:var(--ia)}
+
+/* scénario */
+.scenario{margin-top:36px;display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
+.scenario>div{min-width:0}
+.code{background:#031a33;border:1px solid var(--ligne);border-radius:var(--r);padding:18px 0;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.6;overflow-x:auto}
+.code .l{display:block;padding:0 20px;white-space:pre;color:#b8cde4;border-left:3px solid transparent;transition:background .2s,border-color .2s}
+.code .l.on{background:rgba(92,200,255,.1);border-color:var(--ia)}
+.code .k{color:#8fdcff}.code .s{color:#ffd58a}.code .c{color:#6f8fb0}
+.taille{display:flex;gap:12px;margin-top:12px}
+.taille div{flex:1;border-radius:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--ligne)}
+.taille b{font-size:28px;font-weight:800;font-stretch:80%;display:block}
+.taille span{font-size:13px;color:var(--doux)}
+.taille .ia b{color:var(--ia)}.taille .ma b{color:var(--machine)}
+.frise{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--r);padding:20px}
+.piste{display:flex;gap:4px;margin-top:8px}
+.piste-nom{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pale);margin-top:14px}
+.piste .bloc{min-width:58px}
+.bloc{border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;font-family:inherit;text-align:left}
+.bloc.preset{background:rgba(185,199,255,.18);border-color:rgba(185,199,255,.4)}
+.bloc.brique{background:rgba(92,200,255,.18);border-color:rgba(92,200,255,.5)}
+.bloc.mus{background:linear-gradient(90deg,rgba(255,195,92,.25),rgba(255,195,92,.12));border-color:rgba(255,195,92,.4);cursor:default}
+.bloc.on{box-shadow:0 0 0 2px var(--ia)}
+.sous{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:4px}
+.sous .bloc{font-size:11.5px;padding:6px 6px;text-align:center}
+.vue{margin-top:16px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.vue img{border-radius:12px;border:1px solid var(--ligne);aspect-ratio:9/16;object-fit:cover;width:150px}
+.vue h4{font-size:22px;font-stretch:84%}
+.vue p{color:var(--doux);margin-top:6px}
+.legende-frise{display:flex;gap:16px;margin-top:12px;font-size:13px;color:var(--doux);flex-wrap:wrap}
+.legende-frise span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* extraits */
+.extraits{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.extrait{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
+.extrait .ecran{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer}
+.extrait video{width:100%;height:100%;object-fit:cover}
+.extrait .lecture{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(4,33,63,.6));transition:opacity .2s}
+.extrait .lecture span{width:64px;height:64px;border-radius:50%;background:rgba(10,143,211,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.extrait.joue .lecture{opacity:0}
+.extrait .info{padding:14px 16px 16px}
+.extrait .info b{font-size:18px;font-stretch:86%;display:block;line-height:1.15}
+.extrait .info .puces{margin-top:10px}
+.extrait .info small{display:block;color:var(--pale);margin-top:8px;font-size:13px}
+
+/* garde-fous */
+.garde{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gf{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--r);padding:18px}
+.gf svg{width:40px;height:40px;margin-bottom:10px}
+.gf b{display:block;font-size:18px;font-stretch:86%;line-height:1.15}
+.gf span{display:block;font-size:14px;color:var(--doux);margin-top:6px}
+
+/* stack */
+.stack{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.techno{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--ligne);border-radius:14px;padding:12px 16px}
+.techno b{font-size:16px}
+.techno span{font-size:13px;color:var(--pale)}
+.contraintes{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contraintes div{border-radius:var(--r);padding:20px;background:linear-gradient(160deg,rgba(10,143,211,.25),rgba(10,60,110,.2));border:1px solid rgba(143,220,255,.3)}
+.contraintes b{font-size:34px;font-weight:800;font-stretch:80%;display:block}
+.contraintes span{color:var(--doux)}
+
+footer{margin-top:80px;padding:36px 0 60px;border-top:1px solid var(--ligne);color:var(--pale);font-size:14px}
+footer b{color:var(--texte)}
+
+/* boîte d'agrandissement */
+dialog{border:none;background:transparent;max-width:min(980px,94vw);margin:auto;color:var(--texte)}
+dialog::backdrop{background:rgba(2,14,28,.82);backdrop-filter:blur(6px)}
+.boite{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:linear-gradient(160deg,#0d4c8b,#052f5e);border:1px solid var(--ligne);border-radius:22px;padding:22px}
+.boite img{max-height:78vh;border-radius:14px}
+.boite h3{font-size:36px}
+.boite p{color:var(--doux);margin-top:12px;font-size:17px}
+.boite .fermer{margin-top:22px;background:var(--bleu);color:#fff;border:none;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+
+.apparait{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.apparait.vu{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--clair);outline-offset:3px}
+
+@media (max-width:980px){
+  .hero .grille,.scenario,.detail{grid-template-columns:1fr}
+  .chiffres{grid-template-columns:repeat(3,1fr)}
+  .flux{grid-template-columns:repeat(3,1fr)}.flux::before{display:none}
+  .extraits,.garde{grid-template-columns:repeat(2,1fr)}
+  .couche{grid-template-columns:1fr}
+  .fiche,.contraintes{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .flux{grid-template-columns:repeat(2,1fr)}
+  .chiffres{grid-template-columns:repeat(2,1fr)}
+  .extraits,.garde{grid-template-columns:1fr}
+  .boite{grid-template-columns:1fr}.boite img{max-height:50vh;margin:auto}
+  .sous{grid-template-columns:repeat(4,1fr)}
+  .vue{grid-template-columns:110px 1fr}.vue img{width:110px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.apparait{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <span class="marque"><svg width="22" height="26" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1L3 17h8l-2 12 13-17h-8z" fill="#8fdcff"/></svg>Production vidéo · IA</span>
+    <span class="espace"></span>
+    <a class="lien" href="#flux">Le flux</a>
+    <a class="lien" href="#couches">Les couches</a>
+    <a class="lien" href="#presets">Presets</a>
+    <a class="lien" href="#scenario">Un scénario</a>
+    <a class="lien" href="#extraits">Extraits</a>
+    <a class="lien" href="#garde-fous">Garde-fous</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap grille">
+    <div>
+      <p class="surtitre">Protection foudre · LinkedIn · 100 % local</p>
+      <h1>Des vidéos motion design, <em>pilotées par l'IA.</em></h1>
+      <p class="chapo">Une phrase de brief. Un agent IA écrit un scénario de 2 Ko à partir de briques prêtes à l'emploi. Ma machine fabrique, contrôle et numérote la vidéo.</p>
+      <div class="pastilles">
+        <span class="pastille"><i></i>Format vertical 1080 × 1920</span>
+        <span class="pastille"><i></i>3D, schémas, typographie</span>
+        <span class="pastille"><i></i>Faits sourcés uniquement</span>
+      </div>
+    </div>
+    <div class="telephones" aria-label="Extraits en lecture automatique">
+      <div class="tel"><video src="assets/videos/principe-pda.mp4" poster="assets/img/principe-pda.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="tel"><video src="assets/videos/surtension.mp4" poster="assets/img/surtension.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="tel"><video src="assets/videos/eglise-pointe-simple.mp4" poster="assets/img/eglise-pointe-simple.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="chiffres">
+      <div class="chiffre"><b>31</b><span>vidéos produites</span></div>
+      <div class="chiffre"><b>18</b><span>scènes paramétrables</span></div>
+      <div class="chiffre"><b>13</b><span>fiches de style</span></div>
+      <div class="chiffre"><b>7</b><span>ambiances musicales</span></div>
+      <div class="chiffre"><b>2–4 min</b><span>de rendu par vidéo</span></div>
+      <div class="chiffre"><b>0 €</b><span>de licence</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="flux" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">01 · Le flux</p>
+    <h2>De l'idée <em>au MP4.</em></h2>
+    <p class="chapo">Six étapes, trois acteurs. Cliquez sur une étape.</p>
+    <div class="roles"><span class="role moi">Moi : je décide</span><span class="role ia">Agent IA : il compose</span><span class="role machine">Machine : elle fabrique et vérifie</span></div>
+    <div class="flux" role="tablist" aria-label="Étapes du flux" id="flux-etapes"></div>
+    <div class="detail" id="flux-detail" role="tabpanel" aria-live="polite"></div>
+    <div class="branche">
+      <div class="ico" aria-hidden="true">+</div>
+      <p><strong>Aucun preset ne convient ? L'agent écrit une nouvelle brique.</strong> Une scène neuve, paramétrable, qui rejoint le catalogue. Exemple : l'oscilloscope de la vidéo « Surtension », réutilisable ensuite avec un simple scénario.</p>
+    </div>
+  </div>
+</section>
+
+<section id="couches" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">02 · Les couches</p>
+    <h2>Ce qui est appelé, <em>quand et pourquoi.</em></h2>
+    <p class="chapo">Des règles, des briques, un moteur, des sorties. Chaque fichier a un rôle et un format.</p>
+    <div class="couches" id="couches-liste"></div>
+    <div class="fiche" id="couches-fiche" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="presets" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">03 · Presets</p>
+    <h2>Des briques <em>prêtes à combiner.</em></h2>
+    <p class="chapo">Chaque scène accepte des étapes, des durées et des textes. Images rendues directement par le moteur.</p>
+    <div class="filtres" role="group" aria-label="Filtrer les presets" id="filtres"></div>
+    <div class="galerie" id="galerie"></div>
+  </div>
+</section>
+
+<section id="scenario" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">04 · Une vidéo = un scénario</p>
+    <h2>2 Ko de texte, <em>49 secondes de vidéo.</em></h2>
+    <p class="chapo">L'agent n'écrit que ce fichier. Le reste est calculé par la machine. Survolez ou cliquez une étape de la frise.</p>
+    <div class="scenario">
+      <div>
+        <div class="code" id="code" aria-label="Scénario de la vidéo Surtension, simplifié"></div>
+        <div class="taille">
+          <div class="ia"><b>≈ 2 Ko</b><span>écrits par l'agent IA (quelques centaines de tokens)</span></div>
+          <div class="ma"><b>1 479 images</b><span>calculées, mixées et contrôlées par la machine</span></div>
+        </div>
+      </div>
+      <div class="frise">
+        <div class="piste-nom">Scènes</div>
+        <div class="piste" id="piste-scenes"></div>
+        <div class="sous" id="piste-etapes"></div>
+        <div class="piste-nom">Musique</div>
+        <div class="piste"><div class="bloc mus" style="flex:1">Ambiance « electro » · 141 BPM · calée sur les temps</div></div>
+        <div class="vue" id="vue"></div>
+        <div class="legende-frise"><span style="--c:rgba(185,199,255,.5)">Preset existant</span><span style="--c:rgba(92,200,255,.6)">Nouvelle brique</span><span style="--c:rgba(255,195,92,.5)">Son</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="extraits" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">05 · Extraits</p>
+    <h2>Le résultat, <em>en vertical.</em></h2>
+    <p class="chapo">Cliquez pour lancer avec le son. Carton de contact retiré.</p>
+    <div class="extraits" id="extraits-liste"></div>
+  </div>
+</section>
+
+<section id="garde-fous" class="apparait">
+  <div class="wrap">
+    <p class="surtitre">06 · Garde-fous</p>
+    <h2>Rien ne sort <em>sans contrôle.</em></h2>
+    <p class="chapo">Le moteur refuse de produire la vidéo au moindre écart.</p>
+    <div class="garde" id="garde"></div>
+    <div class="stack" id="stack"></div>
+    <div class="contraintes">
+      <div><b>0 €</b><span>Outils gratuits, rendu sur ma machine</span></div>
+      <div><b>Sans admin</b><span>Installable sur un poste restreint</span></div>
+      <div><b>2 postes</b><span>Synchronisés automatiquement par Git</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Tom Pineau-Caffaro</b> · Ingénieur d'affaires protection foudre.</p>
+    <p style="margin-top:6px">Projet personnel. Extraits de vidéos réalisées pour LinkedIn ; carton de contact retiré. Le code source du moteur n'est pas publié.</p>
+  </div>
+</footer>
+
+<dialog id="boite" aria-labelledby="boite-titre">
+  <div class="boite">
+    <img id="boite-img" alt="">
+    <div><p class="surtitre" id="boite-sur"></p><h3 id="boite-titre"></h3><p id="boite-txt"></p><p id="boite-param" style="font-size:15px"></p><button class="fermer" id="boite-fermer">Fermer</button></div>
+  </div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+
+// ---------- 01 · flux
+const ROLES={moi:['Moi','var(--moi)'],ia:['Agent IA','var(--ia)'],machine:['Machine','var(--machine)'],mix:['Moi + Machine','var(--moi)']};
+const ETAPES=[
+  {t:'Brief',r:'moi',titre:'Une phrase suffit',pts:['Sujet, cible, ton : « une vidéo sur les surtensions, culture générale, pour l\'industrie ».','Je fixe l\'intention, l\'agent ne devine pas : s\'il manque une info, il pose la question.'],in:['idée'],out:['brief'],d:'1 min'},
+  {t:'Cadrage',r:'ia',titre:'L\'agent lit les règles avant d\'écrire',pts:['La méthode écrite : quoi proposer, comment produire, quoi ne jamais faire.','La charte : seuls les faits validés et sourcés sont autorisés à l\'écran.','Le registre : ne pas refaire une vidéo déjà produite.'],in:['methode.md','charte.md','registre.json'],out:['faits à valider','questions'],d:'< 1 min'},
+  {t:'Scénarios',r:'ia',titre:'Trois propositions contrastées',pts:['L\'agent combine des presets : arc narratif, styles, accroche, musique.','Les trois propositions ne se ressemblent pas : règles de contraste.','Chaque scénario tient en un petit fichier JSON.'],in:['matrice.md','presets'],out:['scenario.json × 3','≈ 2 Ko chacun'],d:'< 1 min'},
+  {t:'Aperçu',r:'machine',titre:'Une planche avant le rendu',pts:['La machine rend quelques images-clés de chaque proposition.','Contrôles immédiats : texte dans la zone utile, temps de lecture.','Je choisis, je corrige un mot, une durée : retour à l\'étape 3.'],in:['scenario.json'],out:['apercu.png'],d:'< 1 min'},
+  {t:'Rendu',r:'machine',titre:'Image par image, sur ma machine',pts:['Chaque scène est une page web animée (WebGL, SVG).','Chromium capture 30 images par seconde, sur la carte graphique.','Le son est mixé et calé sur les temps, puis encodé en MP4.'],in:['scènes .html','sons .wav'],out:['video.mp4'],d:'2 à 4 min'},
+  {t:'Publication',r:'mix',titre:'Vérifiée, numérotée, suivie',pts:['Sonie mesurée (−14 LUFS), QR décodé dans la vidéo finale.','La vidéo reçoit un numéro et entre au registre.','Je planifie la publication et le texte LinkedIn dans mon outil de suivi.'],in:['video.mp4'],out:['registre.json','suivi.json'],d:'1 min'}];
+const fluxBox=$('#flux-etapes'),detail=$('#flux-detail');
+ETAPES.forEach((e,i)=>{const b=el('button','etape');b.setAttribute('role','tab');b.style.setProperty('--c',ROLES[e.r][1]);
+  b.innerHTML=`<div class="num">${i+1}</div><b>${e.t}</b><small>${ROLES[e.r][0]}</small>`;b.onclick=()=>choisitEtape(i);fluxBox.append(b);});
+function choisitEtape(i){const e=ETAPES[i];[...fluxBox.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  detail.innerHTML=`<div><p class="surtitre" style="color:${ROLES[e.r][1]}">Étape ${i+1} · ${ROLES[e.r][0]}</p><h3>${e.titre}</h3><ul>${e.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+    <div class="es"><div><h4>Entrées</h4><div class="puces">${e.in.map(x=>`<span class="fmt">${x}</span>`).join('')}</div></div>
+    <div><h4>Sorties</h4><div class="puces">${e.out.map(x=>`<span class="fmt">${x}</span>`).join('')}</div></div>
+    <div><h4>Durée</h4><div class="duree">${e.d}</div></div></div>`;}
+choisitEtape(0);
+
+// ---------- 02 · couches
+const COUCHES=[
+  {nom:'Règles',s:'lues à chaque demande',c:'var(--moi)',t:[
+    {b:'Méthode écrite',f:'.md',n:'1',role:'Procédure de l\'agent : proposer, produire, faire évoluer le moteur.',quand:'À chaque demande, en premier.',pq:'Le même résultat quel que soit le jour ou le poste.'},
+    {b:'Charte motion',f:'.md',n:'§ 1–12',role:'Couleurs, typographie, zone utile, tempo 141 BPM, son.',quand:'Avant toute proposition.',pq:'Une identité constante d\'une vidéo à l\'autre.'},
+    {b:'Faits validés',f:'.md',n:'§ 10',role:'Seuls chiffres et normes autorisés, avec leur source.',quand:'À chaque texte écrit à l\'écran.',pq:'Zéro approximation technique.'},
+    {b:'Matrice de variations',f:'.md',n:'8 axes',role:'Arcs, styles, accroches, formats, musiques.',quand:'Pour composer les 3 propositions.',pq:'Des vidéos qui ne se ressemblent pas.'},
+    {b:'Registre et suivi',f:'.json',n:'31',role:'Vidéos produites, statuts, dates, textes de publication.',quand:'Avant de proposer, après chaque rendu.',pq:'Ne jamais refaire la même vidéo.'}]},
+  {nom:'Briques',s:'les presets',c:'var(--ia)',t:[
+    {b:'Scènes paramétrables',f:'.html .js',n:'18',role:'Une page animée par style : étapes, durées, textes réglables.',quand:'Appelées par le scénario.',pq:'Composer au lieu de redessiner.'},
+    {b:'Calques en surimpression',f:'.js',n:'11',role:'Bandeau, frise, annotation, tableau de bord, sous-titres, pictos.',quand:'Posés par-dessus n\'importe quelle scène.',pq:'Varier sans créer de nouvelle scène.'},
+    {b:'Bâtiments 3D',f:'.js',n:'5',role:'Église, site industriel, plateforme logistique, atelier, datacenter.',quand:'Chargés par les scènes 3D.',pq:'Des cas concrets et crédibles.'},
+    {b:'Modèles produits',f:'.glb',n:'12',role:'Paratonnerres réels modélisés d\'après les plans cotés.',quand:'Plans rapprochés sur le produit.',pq:'Le vrai matériel, pas un dessin.'},
+    {b:'Ambiances et bruitages',f:'.wav',n:'41',role:'7 ambiances au même tempo, impacts, souffles, coches.',quand:'Mixés au rendu, calés sur les temps.',pq:'Un son qui suit l\'image.'}]},
+  {nom:'Moteur',s:'calcule et vérifie',c:'var(--machine)',t:[
+    {b:'Assembleur',f:'.py',n:'1',role:'Enchaîne les scènes, pose les calques, gère la musique commune.',quand:'Aperçu, contrôle, rendu.',pq:'Un seul point d\'entrée pour toutes les vidéos.'},
+    {b:'Capture navigateur',f:'Chromium',n:'30 i/s',role:'Chaque image est rendue puis capturée, sur la carte graphique.',quand:'Au rendu.',pq:'Qualité image par image, sans logiciel de montage.'},
+    {b:'Lueurs et grain',f:'WebGL',n:'HDR',role:'Post-traitement : lueurs, tonalité filmique, vignette.',quand:'Dans chaque scène 3D.',pq:'Un rendu haut de gamme et homogène.'},
+    {b:'Contrôle du texte',f:'.js',n:'0,25 s',role:'Zone utile et temps de lecture vérifiés en continu.',quand:'Avant et pendant le rendu.',pq:'Lisible sur téléphone, toujours.'},
+    {b:'Mixage',f:'ffmpeg',n:'−14 LUFS',role:'Sons placés, musique en boucle, accord final, sonie mesurée.',quand:'Après la capture.',pq:'Le volume attendu par les plateformes.'}]},
+  {nom:'Sorties',s:'ce que je récupère',c:'var(--bleu)',t:[
+    {b:'Planche d\'aperçu',f:'.png',n:'1',role:'Images-clés de chaque proposition.',quand:'Avant le rendu.',pq:'Choisir en un coup d\'œil.'},
+    {b:'Vidéo',f:'.mp4',n:'1080 × 1920',role:'H.264, 30 i/s, son AAC, prête à publier.',quand:'Après validation.',pq:'Format natif des réseaux sociaux.'},
+    {b:'Numéro et registre',f:'.json',n:'n° 31',role:'Chaque vidéo garde un numéro unique.',quand:'Automatique au rendu.',pq:'« Vidéo 7 » suffit pour se comprendre.'},
+    {b:'Outil de suivi',f:'.html',n:'5 statuts',role:'À valider, validée, programmée, publiée, abandonnée ; texte LinkedIn.',quand:'Quand je planifie.',pq:'Un calendrier éditorial sans tableur.'},
+    {b:'Carrousel',f:'.pdf',n:'1080 × 1350',role:'Même charte, même contrôle de texte.',quand:'Sur demande.',pq:'Un second format pour le même message.'}]}];
+const lc=$('#couches-liste'),fiche=$('#couches-fiche');let tuileActive=null;
+COUCHES.forEach((c,ci)=>{const r=el('div','couche');const n=el('div','nom',`<b>${c.nom}</b><span>${c.s}</span>`);n.style.setProperty('--c',c.c);r.append(n);
+  const g=el('div','tuiles');c.t.forEach((t,ti)=>{const b=el('button','tuile',`<b>${t.b}</b><div class="bas"><span class="fmt">${t.f}</span><span class="n">${t.n}</span></div>`);
+    b.setAttribute('aria-pressed','false');b.onclick=()=>montreTuile(ci,ti,b);g.append(b);});r.append(g);lc.append(r);
+  if(ci<COUCHES.length-1)lc.append(el('div','fleche-couches','<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>'));});
+function montreTuile(ci,ti,b){const t=COUCHES[ci].t[ti];if(tuileActive)tuileActive.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');tuileActive=b;
+  fiche.innerHTML=`<div class="titre">${t.b} <span class="fmt">${t.f}</span></div><div><h4>Rôle</h4><p>${t.role}</p></div><div><h4>Appelé</h4><p>${t.quand}</p></div><div><h4>Pourquoi</h4><p>${t.pq}</p></div>`;}
+montreTuile(0,0,lc.querySelector('.tuile'));
+
+// ---------- 03 · presets
+const PRESETS=[
+  ['oscilloscope','Oscilloscope','Schéma','H','Signal calculé : 230 V, pic de surtension, zoom × 1 000, écrêtage.',true],
+  ['datacenter-3d','Datacenter 3D','3D','W','Bâtiment au trait, surtension par les câbles, parafoudres en cascade.',true],
+  ['eglise-3d','Maquette 3D','3D','D','Église complète, zone protégée calculée par le code.'],
+  ['logistique-3d','Plateforme logistique','3D','D','Couverture de toiture calculée, paratonnerre défaillant.'],
+  ['connect-3d','Produit 3D réel','3D','W','Modèle fabricant éclairé en studio, sur un bâtiment au trait.'],
+  ['terre-3d','Prise de terre en coupe','3D','W','Patte d\'oie, piquets, dispersion du courant.'],
+  ['drone','Visite au drone','3D','R','Montée le long de l\'installation, arrêts sur chaque élément.'],
+  ['schema','Schéma au trait','Schéma','W','Principe du paratonnerre tracé trait par trait.'],
+  ['plan-technique','Plan technique','Schéma','B','Plan tracé, sphère fictive calculée.'],
+  ['ralenti','Ralenti de l\'amorçage','Cinéma','M','Traceurs ascendants et descendants, en microsecondes.'],
+  ['ciel-orage','Ciel d\'orage','Cinéma','S','Nuage volumétrique, charges, premier éclair.'],
+  ['livre-pop-up','Livre pop-up','Cinéma','P','Bâtiment en carton plié, zone protégée en calque.'],
+  ['typo','Typographie cinétique','Texte','J','Titres qui se posent, chiffres qui roulent, mot fendu.'],
+  ['recit','Récit mot à mot','Texte','X','Lecture rythmée, pour la culture générale.'],
+  ['dialogue','Dialogue','Texte','Y','Bulles de messagerie et chute.'],
+  ['quiz','Quiz','Texte','Z','Question, choix, réponse expliquée.']];
+const gal=$('#galerie'),filtres=$('#filtres');let filtre='Tous';
+['Tous','3D','Schéma','Cinéma','Texte'].forEach(f=>{const b=el('button','filtre',f);b.setAttribute('aria-pressed',f==='Tous');b.onclick=()=>{filtre=f;[...filtres.children].forEach(x=>x.setAttribute('aria-pressed',x===b));rendGalerie();};filtres.append(b);});
+function rendGalerie(){gal.innerHTML='';PRESETS.filter(p=>filtre==='Tous'||p[2]===filtre).forEach(p=>{
+  const b=el('button','carte'+(p[5]?' nouveau':''),`<img src="assets/img/preset-${p[0]}.jpg" alt="${p[1]}" loading="lazy"><div class="leg"><span>${p[5]?'Nouvelle brique · ':''}${p[2]} · ${p[3]}</span><b>${p[1]}</b></div>`);
+  b.onclick=()=>ouvre(`assets/img/preset-${p[0]}.jpg`,`${p[2]} · style ${p[3]}`,p[1],p[4],'Paramètres : étapes (ordre libre), durée de chaque phrase, textes, mentions.');gal.append(b);});}
+rendGalerie();
+const boite=$('#boite');
+function ouvre(src,sur,titre,txt,param){$('#boite-img').src=src;$('#boite-img').alt=titre;$('#boite-sur').textContent=sur;$('#boite-titre').textContent=titre;$('#boite-txt').textContent=txt;$('#boite-param').textContent=param||'';boite.showModal();}
+$('#boite-fermer').onclick=()=>boite.close();boite.addEventListener('click',e=>{if(e.target===boite)boite.close();});
+
+// ---------- 04 · scénario
+const CODE=[
+  ['{',null],
+  ['  <k>"titre"</k>: <s>"Surtension : c\'est quoi, au juste ?"</s>,',null],
+  ['  <k>"musique"</k>: <s>"electro"</s>,','mus'],
+  ['  <k>"scenes"</k>: [',null],
+  ['    { <k>"page"</k>: <s>"scene-typo.html"</s>,','titre'],
+  ['      <k>"sequence"</k>: [{ <k>"fig"</k>: <s>"plan"</s>, <k>"temps"</k>: 9,','titre'],
+  ['        <k>"lignes"</k>: [<s>"Surtension :"</s>, <s>"*c\'est quoi, au juste ?*"</s>] }] },','titre'],
+  ['    { <k>"page"</k>: <s>"scene-surtension.html"</s>,','osc'],
+  ['      <k>"etapes"</k>: [<s>"normal"</s>, <s>"pic"</s>, <s>"hauteur"</s>, <s>"origine"</s>,','osc'],
+  ['                 <s>"duree"</s>, <s>"tenue"</s>, <s>"parafoudre"</s>, <s>"fin"</s>],','osc'],
+  ['      <k>"crete"</k>: 5000, <k>"up"</k>: 1300 },  <c>// valeurs illustratives</c>','osc'],
+  ['    { <k>"page"</k>: <s>"scene-typo.html"</s>,','carton'],
+  ['      <k>"sequence"</k>: [{ <k>"fig"</k>: <s>"carton"</s>, <k>"type"</k>: <s>"qr"</s> }] }','carton'],
+  ['  ]',null],['}',null]];
+const code=$('#code');CODE.forEach(([l,g])=>{const s=el('span','l',l.replace(/<k>/g,'<span class="k">').replace(/<\/k>/g,'</span>').replace(/<s>/g,'<span class="s">').replace(/<\/s>/g,'</span>').replace(/<c>/g,'<span class="c">').replace(/<\/c>/g,'</span>'));if(g)s.dataset.g=g;code.append(s);});
+const SCENES=[['titre','Titre','preset',3.8,'3,8 s · typographie cinétique : le titre se pose, mot fendu par un éclair.','etape-titre'],
+  ['osc','Oscilloscope · 8 étapes · 38,7 s','brique',38.7,'Scène créée pour cette vidéo, réutilisable : signal calculé, calibres d\'instrument, écrêtage.','etape-pic'],
+  ['carton','Carton','preset',6.8,'6,8 s · carton de fin standard : nom, fonction, QR (retiré des extraits publics).',null]];
+const OSC=[['normal','Onde','230 V, 50 Hz : l\'onde du réseau défile.'],['pic','Pic','Un pic jaillit hors de l\'écran.'],['hauteur','Hauteur','Changement de calibre : plusieurs milliers de volts.'],
+  ['origine','Origine','Foudre, directe ou à proximité ; manœuvres.'],['duree','Durée','Zoom × 1 000 dans le temps : quelques dizaines de microsecondes.'],['tenue','Tenue','Niveaux de tenue aux chocs du matériel, dépassements en rouge.'],
+  ['parafoudre','Parafoudre','Écrêtage sous le niveau de tenue, excédent vers la terre.'],['fin','Fin','« Invisible à l\'œil nu, pas pour un parafoudre. »']];
+const ps=$('#piste-scenes'),pe=$('#piste-etapes'),vue=$('#vue');
+function surligne(g){code.querySelectorAll('.l').forEach(l=>l.classList.toggle('on',l.dataset.g===g));document.querySelectorAll('.frise .bloc[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));}
+function montreVue(img,titre,txt,g,id){vue.innerHTML=img?`<img src="assets/img/${img}.jpg" alt="${titre}"><div><h4>${titre}</h4><p>${txt}</p></div>`:`<div style="grid-column:1/-1"><h4>${titre}</h4><p>${txt}</p></div>`;surligne(g);
+  document.querySelectorAll('.frise .bloc').forEach(b=>b.classList.toggle('on',b.dataset.id===id));}
+SCENES.forEach(([g,t,k,d,txt,img])=>{const b=el('button','bloc '+k,t);b.style.flex=d;b.dataset.g=g;b.dataset.id=g;
+  const go=()=>montreVue(img,t,txt,g,g);b.onmouseenter=go;b.onclick=go;b.onfocus=go;ps.append(b);});
+OSC.forEach(([id,t,txt])=>{const b=el('button','bloc brique',t);b.dataset.id=id;const go=()=>montreVue('etape-'+id,t,txt,'osc',id);b.onmouseenter=go;b.onclick=go;b.onfocus=go;pe.append(b);});
+montreVue('etape-pic','Pic','Un pic jaillit hors de l\'écran.','osc','pic');
+
+// ---------- 05 · extraits
+const EXTRAITS=[['surtension','Surtension : c\'est quoi, au juste ?',['Typographie','Oscilloscope'],'Culture générale · nouvelle brique'],
+  ['principe-pda','Le principe du paratonnerre à dispositif d\'amorçage',['Schéma au trait'],'Pédagogie produit'],
+  ['eglise-pointe-simple','Église : une pointe simple ne protège pas tout',['Maquette 3D','Typographie'],'Zone protégée calculée par le code'],
+  ['test-pda-logistique','Un paratonnerre en panne se voit-il ?',['Plateforme 3D','Drone','Calques'],'Quiz fil rouge, tableau de bord']];
+const lx=$('#extraits-liste');
+EXTRAITS.forEach(([f,t,st,s])=>{const c=el('article','extrait',`<div class="ecran" role="button" tabindex="0" aria-label="Lire : ${t}"><video src="assets/videos/${f}.mp4" poster="assets/img/${f}.jpg" playsinline preload="none"></video>
+  <div class="lecture"><span><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M3 2l19 11L3 24z" fill="#fff"/></svg></span></div></div>
+  <div class="info"><b>${t}</b><div class="puces">${st.map(x=>`<span class="fmt">${x}</span>`).join('')}</div><small>${s}</small></div>`);
+  const v=c.querySelector('video'),e=c.querySelector('.ecran');
+  const bascule=()=>{document.querySelectorAll('.extrait video').forEach(o=>{if(o!==v){o.pause();o.closest('.extrait').classList.remove('joue');}});
+    if(v.paused){v.muted=false;v.play();c.classList.add('joue');}else{v.pause();c.classList.remove('joue');}};
+  e.onclick=bascule;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();bascule();}};v.onended=()=>c.classList.remove('joue');lx.append(c);});
+
+// ---------- 06 · garde-fous
+const I=(d)=>`<svg viewBox="0 0 48 48" fill="none" stroke="#8fdcff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const GF=[
+  [I('<rect x="10" y="6" width="28" height="36" rx="4"/><rect x="15" y="14" width="18" height="16" stroke-dasharray="3 3"/>'),'Zone utile','Aucun texte hors cadre : vérifié toutes les 0,25 s.'],
+  [I('<circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/>'),'Temps de lecture','Au moins 3 s par bandeau, plus selon le nombre de mots.'],
+  [I('<path d="M12 8h18l6 6v26H12z"/><path d="M18 24l5 5 9-10"/>'),'Faits sourcés','Seuls les chiffres validés, avec leur norme, apparaissent.'],
+  [I('<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4" fill="#e1443f" stroke="#e1443f"/>'),'Un seul rouge','Un élément rouge par plan, la protection toujours en bleu.'],
+  [I('<path d="M6 30v-12M14 36V12M22 32V16M30 38V10M38 30V18"/>'),'Sonie −14 LUFS','Mesurée sur chaque vidéo finale.'],
+  [I('<rect x="8" y="8" width="12" height="12"/><rect x="28" y="8" width="12" height="12"/><rect x="8" y="28" width="12" height="12"/><path d="M28 28h4v4M36 36h4v4M28 40h4"/>'),'QR décodé','Lu dans une image de la vidéo compressée.'],
+  [I('<path d="M24 4v14M24 18l-10 22M24 18l10 22"/><path d="M27 4l-6 8h6l-4 6"/>'),'Règles métier codées','Ex. : chaque paratonnerre relié à au moins 2 descentes.'],
+  [I('<circle cx="24" cy="24" r="16"/><path d="M14 34L34 14"/>'),'Refus de produire','Au moindre écart, pas de vidéo : on corrige la cause.']];
+const ga=$('#garde');GF.forEach(([i,b,s])=>ga.append(el('div','gf',`${i}<b>${b}</b><span>${s}</span>`)));
+const ST=[['Agent IA','+ méthode écrite'],['Three.js','3D WebGL'],['GSAP','animation du texte'],['rough.js','dessin à main levée'],['Playwright','capture Chromium'],['ffmpeg','son et encodage'],['Python','assemblage, contrôles'],['Git LFS','vidéos et sons versionnés']];
+const sk=$('#stack');ST.forEach(([b,s])=>sk.append(el('div','techno',`<b>${b}</b><span>${s}</span>`)));
+
+// ---------- apparition au défilement, lien actif
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vu');}),{threshold:.12});
+document.querySelectorAll('.apparait').forEach(s=>obs.observe(s));
+const liens=[...document.querySelectorAll('nav a.lien')];
+const obs2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)liens.forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>obs2.observe(s));
+</script>
+</body>
+</html>
